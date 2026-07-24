@@ -12,15 +12,15 @@
     .green-highlight-body { fill: #b2d6a6; }
   </style>
 
-  <g class="neutral-stroke" stroke-linecap="round" stroke-linejoin="round">
+  <g class="neutral-stroke" stroke-linecap="square" stroke-linejoin="miter">
     <path d="M4.25 0.75v1.7M6.75 0.75v1.7M9.25 0.75v1.7M11.75 0.75v1.7
              M4.25 13.55v1.7M6.75 13.55v1.7M9.25 13.55v1.7M11.75 13.55v1.7
              M0.75 4.25h1.7M0.75 6.75h1.7M0.75 9.25h1.7M0.75 11.75h1.7
              M13.55 4.25h1.7M13.55 6.75h1.7M13.55 9.25h1.7M13.55 11.75h1.7"
           stroke-width="0.82"/>
 
-    <rect x="2.35" y="2.35" width="11.3" height="11.3" rx="1.85" stroke-width="0.9"/>
-    <rect x="3.12" y="3.12" width="9.76" height="9.76" rx="1.12"
+    <rect x="2.35" y="2.35" width="11.3" height="11.3" rx="0" stroke-width="0.9"/>
+    <rect x="3.12" y="3.12" width="9.76" height="9.76" rx="0"
           stroke-width="0.34" opacity="0.52"/>
 
     <path d="M3.55 5.05V4.25l.7-.7h1.4l.55.55h.75
@@ -72,17 +72,17 @@
              values="4.20;4.34;4.47;4.61;4.28;4.11;4.68;4.25;4.20"/>
   </circle>
 
-  <path class="red-wick" d="M4.2 8.1v3.75" stroke-width="0.58" stroke-linecap="round"/>
-  <rect class="red-body" x="3.55" y="8.72" width="1.3" height="2.25" rx="0.28"/>
+  <path class="red-wick" d="M4.2 8.1v3.75" stroke-width="0.58" stroke-linecap="square"/>
+  <rect class="red-body" x="3.55" y="8.72" width="1.3" height="2.25" rx="0" stroke="none"/>
 
-  <path class="green-wick" d="M6.65 7.35v3.8" stroke-width="0.58" stroke-linecap="round"/>
-  <rect class="green-body" x="6" y="7.95" width="1.3" height="2.35" rx="0.28"/>
+  <path class="green-wick" d="M6.65 7.35v3.8" stroke-width="0.58" stroke-linecap="square"/>
+  <rect class="green-body" x="6" y="7.95" width="1.3" height="2.35" rx="0" stroke="none"/>
 
-  <path class="red-wick" d="M9.05 8.05v3.65" stroke-width="0.58" stroke-linecap="round"/>
-  <rect class="red-body" x="8.4" y="8.65" width="1.3" height="2.05" rx="0.28"/>
+  <path class="red-wick" d="M9.05 8.05v3.65" stroke-width="0.58" stroke-linecap="square"/>
+  <rect class="red-body" x="8.4" y="8.65" width="1.3" height="2.05" rx="0" stroke="none"/>
 
   <!-- Current candle: only the close moves, staying within the existing high/low wick. -->
-  <path d="M11.45 6.45v4.6" stroke-width="0.62" stroke-linecap="round" class="green-highlight-wick">
+  <path d="M11.45 6.45v4.6" stroke-width="0.62" stroke-linecap="square" class="green-highlight-wick">
     <animate attributeName="stroke"
              dur="5.2s"
              repeatCount="indefinite"
@@ -90,7 +90,7 @@
              keyTimes="0;0.12;0.27;0.38;0.52;0.67;0.79;0.91;1"
              values="#79a874;#79a874;#79a874;#9e4230;#79a874;#79a874;#9e4230;#79a874;#79a874"/>
   </path>
-  <rect x="10.78" y="7.18" width="1.34" height="2.85" rx="0.3" class="green-highlight-body">
+  <rect x="10.78" y="7.18" width="1.34" height="2.85" rx="0" stroke="none" class="green-highlight-body">
     <animate attributeName="y"
              dur="5.2s"
              repeatCount="indefinite"
