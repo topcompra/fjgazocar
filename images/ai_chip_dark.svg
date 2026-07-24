@@ -12,7 +12,6 @@
     .green-highlight-body { fill: #b2d6a6; }
   </style>
 
-  <!-- Neutral chip package: black in light mode, white in dark mode. -->
   <g class="neutral-stroke" stroke-linecap="round" stroke-linejoin="round">
     <path d="M4.25 0.75v1.7M6.75 0.75v1.7M9.25 0.75v1.7M11.75 0.75v1.7
              M4.25 13.55v1.7M6.75 13.55v1.7M9.25 13.55v1.7M11.75 13.55v1.7
@@ -36,19 +35,43 @@
     <circle class="neutral-fill" cx="9.15" cy="12.45" r="0.23" stroke="none" opacity="0.7"/>
   </g>
 
-  <!-- Neutral data trajectory keeps the icon readable in both modes. -->
+  <!-- Static part of the trajectory -->
   <path class="trajectory-stroke"
-        d="M3.85 7.65 5.65 5.9 7.8 6.9 9.9 5.15 12.05 4.2"
+        d="M3.85 7.65 5.65 5.9 7.8 6.9 9.9 5.15"
         stroke-width="0.62" stroke-linecap="round" stroke-linejoin="round" opacity="0.78"/>
   <g class="trajectory-fill" opacity="0.9">
     <circle cx="3.85" cy="7.65" r="0.4"/>
     <circle cx="5.65" cy="5.9" r="0.4"/>
     <circle cx="7.8" cy="6.9" r="0.4"/>
     <circle cx="9.9" cy="5.15" r="0.4"/>
-    <circle cx="12.05" cy="4.2" r="0.4"/>
   </g>
 
-  <!-- Theme-specific candle colors. -->
+  <!-- Only the line tip animates. -->
+  <path class="trajectory-stroke"
+        stroke-width="0.62" stroke-linecap="round" stroke-linejoin="round" opacity="0.78"
+        d="M9.9 5.15 L12.05 4.2">
+    <animate attributeName="d"
+             dur="5.2s"
+             repeatCount="indefinite"
+             keyTimes="0;0.12;0.27;0.38;0.52;0.67;0.79;0.91;1"
+             values="M9.9 5.15 L12.05 4.20;
+                     M9.9 5.15 L12.05 4.34;
+                     M9.9 5.15 L12.05 4.47;
+                     M9.9 5.15 L12.05 4.61;
+                     M9.9 5.15 L12.05 4.28;
+                     M9.9 5.15 L12.05 4.11;
+                     M9.9 5.15 L12.05 4.68;
+                     M9.9 5.15 L12.05 4.25;
+                     M9.9 5.15 L12.05 4.20"/>
+  </path>
+  <circle class="trajectory-fill" cx="12.05" cy="4.2" r="0.4" opacity="0.9">
+    <animate attributeName="cy"
+             dur="5.2s"
+             repeatCount="indefinite"
+             keyTimes="0;0.12;0.27;0.38;0.52;0.67;0.79;0.91;1"
+             values="4.20;4.34;4.47;4.61;4.28;4.11;4.68;4.25;4.20"/>
+  </circle>
+
   <path class="red-wick" d="M4.2 8.1v3.75" stroke-width="0.58" stroke-linecap="round"/>
   <rect class="red-body" x="3.55" y="8.72" width="1.3" height="2.25" rx="0.28"/>
 
@@ -58,8 +81,33 @@
   <path class="red-wick" d="M9.05 8.05v3.65" stroke-width="0.58" stroke-linecap="round"/>
   <rect class="red-body" x="8.4" y="8.65" width="1.3" height="2.05" rx="0.28"/>
 
-  <path class="green-highlight-wick" d="M11.45 6.45v4.6" stroke-width="0.62" stroke-linecap="round"/>
-  <rect class="green-highlight-body" x="10.78" y="7.18" width="1.34" height="2.85" rx="0.3"/>
+  <!-- Current candle: only the close moves, staying within the existing high/low wick. -->
+  <path d="M11.45 6.45v4.6" stroke-width="0.62" stroke-linecap="round" class="green-highlight-wick">
+    <animate attributeName="stroke"
+             dur="5.2s"
+             repeatCount="indefinite"
+             calcMode="discrete"
+             keyTimes="0;0.12;0.27;0.38;0.52;0.67;0.79;0.91;1"
+             values="#79a874;#79a874;#79a874;#9e4230;#79a874;#79a874;#9e4230;#79a874;#79a874"/>
+  </path>
+  <rect x="10.78" y="7.18" width="1.34" height="2.85" rx="0.3" class="green-highlight-body">
+    <animate attributeName="y"
+             dur="5.2s"
+             repeatCount="indefinite"
+             keyTimes="0;0.12;0.27;0.38;0.52;0.67;0.79;0.91;1"
+             values="7.18;7.92;8.84;10.03;8.31;7.47;10.03;8.18;7.18"/>
+    <animate attributeName="height"
+             dur="5.2s"
+             repeatCount="indefinite"
+             keyTimes="0;0.12;0.27;0.38;0.52;0.67;0.79;0.91;1"
+             values="2.85;2.11;1.19;0.21;1.72;2.56;0.53;1.85;2.85"/>
+    <animate attributeName="fill"
+             dur="5.2s"
+             repeatCount="indefinite"
+             calcMode="discrete"
+             keyTimes="0;0.12;0.27;0.38;0.52;0.67;0.79;0.91;1"
+             values="#b2d6a6;#b2d6a6;#b2d6a6;#c25740;#b2d6a6;#b2d6a6;#c25740;#b2d6a6;#b2d6a6"/>
+  </rect>
 
   <path class="neutral-stroke" d="M4.15 12.05h1.05M10.8 11.85h1.05M11.85 6.1v.55"
         stroke-width="0.28" stroke-linecap="round" opacity="0.46"/>
