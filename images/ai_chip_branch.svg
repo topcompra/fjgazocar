@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050504"/>
+      <stop offset="0.55" stop-color="#080705"/>
+      <stop offset="1" stop-color="#030302"/>
+    </linearGradient>
+
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8d6122"/>
+      <stop offset="0.22" stop-color="#e0bb68"/>
+      <stop offset="0.48" stop-color="#f2d694"/>
+      <stop offset="0.72" stop-color="#c99d49"/>
+      <stop offset="1" stop-color="#7f561e"/>
+    </linearGradient>
+
+    <linearGradient id="goldBright" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0b5"/>
+      <stop offset="0.35" stop-color="#f2d694"/>
+      <stop offset="0.72" stop-color="#d3a845"/>
+      <stop offset="1" stop-color="#9b6d24"/>
+    </linearGradient>
+
+    <linearGradient id="redCandle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c25740"/>
+      <stop offset="0.55" stop-color="#9e4230"/>
+      <stop offset="1" stop-color="#7e3325"/>
+    </linearGradient>
+
+    <linearGradient id="greenCandle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7da876"/>
+      <stop offset="0.52" stop-color="#537752"/>
+      <stop offset="1" stop-color="#3f6041"/>
+    </linearGradient>
+
+    <filter id="goldGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feFlood flood-color="#cfa453" flood-opacity="0.42" result="glow"/>
+      <feComposite in="glow" in2="blur" operator="in" result="soft"/>
+      <feMerge>
+        <feMergeNode in="soft"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="nodeGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feFlood flood-color="#e0bb68" flood-opacity="0.72" result="glow"/>
+      <feComposite in="glow" in2="blur" operator="in" result="soft"/>
+      <feMerge>
+        <feMergeNode in="soft"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="subtleShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <!-- background -->
+  <rect width="1254" height="1254" fill="url(#bg)"/>
+
+  <!-- subtle central vignette -->
+  <radialGradient id="halo" cx="50%" cy="46%" r="48%">
+    <stop offset="0" stop-color="#8f6528" stop-opacity="0.08"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1254" height="1254" fill="url(#halo)"/>
+
+  <!-- chip pins -->
+  <g fill="url(#gold)" stroke="#e9c56a" stroke-width="2.3" filter="url(#goldGlow)">
+    <!-- top -->
+    <rect x="400" y="155" width="28" height="93" rx="5"/>
+    <rect x="507" y="155" width="28" height="93" rx="5"/>
+    <rect x="614" y="155" width="28" height="93" rx="5"/>
+    <rect x="721" y="155" width="28" height="93" rx="5"/>
+    <rect x="828" y="155" width="28" height="93" rx="5"/>
+    <!-- bottom -->
+    <rect x="397" y="947" width="28" height="91" rx="5"/>
+    <rect x="505" y="947" width="28" height="91" rx="5"/>
+    <rect x="613" y="947" width="28" height="91" rx="5"/>
+    <rect x="721" y="947" width="28" height="91" rx="5"/>
+    <rect x="829" y="947" width="28" height="91" rx="5"/>
+    <!-- left -->
+    <rect x="204" y="343" width="82" height="28" rx="5"/>
+    <rect x="204" y="456" width="82" height="28" rx="5"/>
+    <rect x="204" y="569" width="82" height="28" rx="5"/>
+    <rect x="204" y="682" width="82" height="28" rx="5"/>
+    <rect x="204" y="795" width="82" height="28" rx="5"/>
+    <!-- right -->
+    <rect x="955" y="343" width="83" height="28" rx="5"/>
+    <rect x="955" y="456" width="83" height="28" rx="5"/>
+    <rect x="955" y="569" width="83" height="28" rx="5"/>
+    <rect x="955" y="682" width="83" height="28" rx="5"/>
+    <rect x="955" y="795" width="83" height="28" rx="5"/>
+  </g>
+
+  <!-- main chip frame -->
+  <g filter="url(#subtleShadow)">
+    <rect x="280" y="242" width="690" height="706" rx="38"
+          fill="#080705" stroke="url(#gold)" stroke-width="21"/>
+    <rect x="294" y="256" width="662" height="678" rx="29"
+          fill="none" stroke="#f0d58f" stroke-width="2.6" opacity="0.85"/>
+  </g>
+
+  <!-- inner frame -->
+  <rect x="329" y="292" width="592" height="612" rx="18"
+        fill="#060504" stroke="url(#goldBright)" stroke-width="8" filter="url(#goldGlow)"/>
+  <rect x="339" y="302" width="572" height="592" rx="13"
+        fill="none" stroke="#7f5b25" stroke-width="2.5" opacity="0.95"/>
+
+  <!-- circuit traces -->
+  <g fill="none" stroke="#c99d49" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M362 411 V365 L404 324 H472 L505 356 H536"/>
+    <path d="M687 326 H788 L825 363 V403"/>
+    <path d="M361 763 V821 L405 864 H474"/>
+    <path d="M670 866 H768 L812 822 V785"/>
+    <path d="M735 833 H791"/>
+  </g>
+
+  <!-- circuit nodes -->
+  <g fill="#080705" stroke="#c99d49" stroke-width="4">
+    <circle cx="362" cy="411" r="8"/>
+    <circle cx="536" cy="356" r="8"/>
+    <circle cx="687" cy="326" r="8"/>
+    <circle cx="825" cy="403" r="8"/>
+    <circle cx="361" cy="763" r="8"/>
+    <circle cx="474" cy="864" r="8"/>
+    <circle cx="670" cy="866" r="8"/>
+    <circle cx="812" cy="785" r="8"/>
+    <circle cx="735" cy="833" r="8"/>
+  </g>
+
+  <!-- candlesticks -->
+  <g>
+    <!-- green 1 -->
+    <line x1="423" y1="624" x2="423" y2="846" stroke="#6f9569" stroke-width="6"/>
+    <rect x="401" y="675" width="44" height="127" fill="url(#greenCandle)" stroke="#7fa678" stroke-width="2"/>
+
+    <!-- red 1 -->
+    <line x1="530" y1="589" x2="530" y2="827" stroke="#9e4230" stroke-width="6"/>
+    <rect x="508" y="638" width="45" height="137" fill="url(#redCandle)" stroke="#c25740" stroke-width="2"/>
+
+    <!-- red 2 -->
+    <line x1="646" y1="590" x2="646" y2="825" stroke="#9e4230" stroke-width="6"/>
+    <rect x="624" y="638" width="44" height="129" fill="url(#redCandle)" stroke="#c25740" stroke-width="2"/>
+
+    <!-- green 2 -->
+    <line x1="752" y1="500" x2="752" y2="755" stroke="#537752" stroke-width="6"/>
+    <rect x="730" y="548" width="44" height="152" fill="url(#greenCandle)" stroke="#7fa678" stroke-width="2"/>
+
+    <!-- green current -->
+    <line x1="841" y1="449" x2="841" y2="696" stroke="#6f9569" stroke-width="6"/>
+    <rect x="819" y="498" width="45" height="149" fill="url(#greenCandle)" stroke="#97b88b" stroke-width="2.2"/>
+  </g>
+
+  <!-- chart line glow underlay -->
+  <polyline points="392,603 483,504 588,556 720,438 842,369"
+            fill="none" stroke="#b88528" stroke-width="10"
+            stroke-linecap="round" stroke-linejoin="round"
+            opacity="0.82" filter="url(#nodeGlow)"/>
+  <!-- chart line core -->
+  <polyline points="392,603 483,504 588,556 720,438 842,369"
+            fill="none" stroke="#f2d694" stroke-width="5"
+            stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- chart nodes -->
+  <g filter="url(#nodeGlow)">
+    <g fill="#f7dd91" stroke="#c99124" stroke-width="4">
+      <circle cx="392" cy="603" r="14"/>
+      <circle cx="483" cy="504" r="14"/>
+      <circle cx="588" cy="556" r="14"/>
+      <circle cx="720" cy="438" r="14"/>
+      <circle cx="842" cy="369" r="14"/>
+    </g>
+    <g fill="#fff8d6">
+      <circle cx="392" cy="603" r="6"/>
+      <circle cx="483" cy="504" r="6"/>
+      <circle cx="588" cy="556" r="6"/>
+      <circle cx="720" cy="438" r="6"/>
+      <circle cx="842" cy="369" r="6"/>
+    </g>
+  </g>
+</svg>
