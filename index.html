@@ -283,24 +283,25 @@
 
             .video {
                 position: relative;
-                aspect-ratio: 16 / 9;
+                aspect-ratio: 1920 / 1030;
                 border-radius: 3px;
                 overflow: hidden;
                 background: var(--well);
             }
 
+            /* The recordings have a 20px black bar on top and a taskbar sliver
+               at the bottom. Shift up and let the frame hide both, so the
+               sides of the app are never cut. */
             .video video {
+                display: block;
                 width: 100%;
-                height: 100%;
-                object-fit: cover;
-                /* Crops the OS bar at the bottom of the recording. The controls
-                   sit outside the video element, so they are never cropped. */
-                transform: scale(1.06);
-                transform-origin: top;
+                aspect-ratio: 16 / 9;
+                margin-top: -1.0417%;
             }
 
             .video video:fullscreen {
-                transform: none;
+                margin: 0;
+                height: 100%;
                 object-fit: contain;
             }
 
@@ -544,7 +545,7 @@
                         <div><dt>memory-mapped reads</dt><dd>&lt; 200 ns</dd></div>
                     </dl>
                     <div class="video">
-                        <video src="chart_presentation.mp4" poster="chart_poster.jpg" muted loop playsinline preload="metadata" aria-label="Market data engine demo"></video>
+                        <video src="chart_presentation.mp4#t=29" poster="chart_poster.jpg" muted loop playsinline preload="metadata" aria-label="Market data engine demo"></video>
                     </div>
                     <h3>How a tick reaches the screen</h3>
                     <ol class="flow">
@@ -563,12 +564,12 @@
                         system runs.
                     </p>
                     <dl class="stats">
-                        <div><dt>events per second</dt><dd>55,000+</dd></div>
+                        <div><dt>max events per second</dt><dd>55,000+</dd></div>
                         <div><dt>tracing overhead</dt><dd>Sub-ms</dd></div>
                         <div><dt>encrypted transport</dt><dd>CurveZMQ</dd></div>
                     </dl>
                     <div class="video">
-                        <video src="luptracer_presentation.mp4" poster="luptracer_poster.jpg" muted loop playsinline preload="none" aria-label="Luptracer demo"></video>
+                        <video src="luptracer_presentation.mp4#t=14" poster="luptracer_poster.jpg" muted loop playsinline preload="none" aria-label="Luptracer demo"></video>
                     </div>
                     <h3>How a call becomes a flamegraph</h3>
                     <ol class="flow">
