@@ -1,29 +1,73 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Francisco Gonzalez</title>
+        <title>Francisco Gonzalez | Python &amp; C++ Systems Engineer</title>
+        <meta
+            name="description"
+            content="Python and C++ systems engineer. I build real-time data platforms, and the profilers that make them fast."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Francisco Gonzalez | Python &amp; C++ Systems Engineer" />
+        <meta
+            property="og:description"
+            content="Real-time data platforms, and the profilers that make them fast. 550+ FPS, under 1.2 ms p99 tick-to-pixel."
+        />
+        <!-- For an image in link previews, add your real domain:
+        <meta property="og:image" content="https://YOUR-DOMAIN/chart_poster.jpg" /> -->
+        <link
+            rel="icon"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0907'/%3E%3Cpath d='M8 23V9h9M8 16h7' stroke='%23e8dabb' stroke-width='3' fill='none'/%3E%3Cpath d='M23 9v14' stroke='%23e0b64c' stroke-width='3'/%3E%3C/svg%3E"
+        />
+        <script>
+            // Runs before first paint, so a saved light theme never flashes dark.
+            try {
+                const t = localStorage.getItem("theme");
+                if (t === "light" || t === "dark")
+                    document.documentElement.dataset.theme = t;
+            } catch (e) {}
+        </script>
 
         <style>
+            /* Light: the same palette on warm paper */
             :root {
-                --bg: #f9f9f9;
-                --card: #ffffff;
-                --text: #111;
-                --muted: #777;
-                --border: rgba(0, 0, 0, 0.08);
-                --shadow: rgba(0, 0, 0, 0.18);
-                --hover: rgba(0, 0, 0, 0.04);
+                --bg: #e9dfc9;
+                --card: #f8f2e4;
+                --text: #1a1610;
+                --muted: #625843;
+                --border: #d3c6a8;
+                --shadow: rgba(60, 45, 15, 0.14);
+                --well: #eee5d1;
+                --gold: #7a570a;
+                --up: #1a6e3f;
+                --seek: #b8741f;
+                --tag: #e0b64c;
+                --tab: #1a1610;
+                --tab-text: #f8f2e4;
+                --candle-up: #4b9450;
+                --candle-down: #dd5539;
+                color-scheme: light;
             }
 
+            /* Dark: sampled from the platform GUI */
             [data-theme="dark"] {
-                --bg: #0f0f0f;
-                --card: #171717;
-                --text: #f2f2f2;
-                --muted: #666;
-                --border: rgba(255, 255, 255, 0.08);
+                --bg: #050504;
+                --card: #0a0907;
+                --text: #e8dabb;
+                --muted: #beb196;
+                --border: #3b3423;
                 --shadow: rgba(0, 0, 0, 0.6);
-                --hover: rgba(255, 255, 255, 0.05);
+                --well: #1a1712;
+                --gold: #e0b64c;
+                --up: #34d282;
+                --seek: #ffba6b;
+                --tag: #e0b64c;
+                --tab: #e8dabb;
+                --tab-text: #0a0907;
+                --candle-up: #75b378;
+                --candle-down: #f2684d;
+                color-scheme: dark;
             }
 
             *,
@@ -38,499 +82,657 @@
                 min-height: 100vh;
                 background: var(--bg);
                 color: var(--text);
-                font-family: Arial, sans-serif;
-                display: flex;
-                align-items: center;
-                justify-content: center;
+                font: 15px/1.5 "Helvetica Neue", Arial, sans-serif;
+                padding: 32px 16px;
             }
 
-            .toggle-theme {
-                position: fixed;
-                top: 18px;
-                right: 18px;
-                cursor: pointer;
-                font-size: 20px;
-                padding: 8px;
-                border-radius: 50%;
-                background: var(--card);
-                box-shadow: 0 2px 8px var(--shadow);
-                user-select: none;
-                z-index: 20;
-            }
-
-            .card {
-                position: relative;
-                width: min(92vw, 620px);
-                background: var(--card);
-                border-radius: 12px;
-                box-shadow: 0 0 22px var(--shadow);
-                overflow: hidden;
-            }
-
-            .brand-mark {
-                position: absolute;
-                top: 17px;
-                right: 20px;
-                width: 34px;
-                height: 34px;
-                opacity: 0.9;
-                z-index: 5;
-            }
-
-            .brand-mark img {
-                width: 144%;
-                height: 144%;
-                transform: translate(-5px, -6px) rotate(0deg);
-            }
-
-            .identity-top {
-                padding: 18px 72px 12px 72px;
-                text-align: center;
-                border-bottom: 1px solid var(--border);
-            }
-
-            .identity-top h1 {
-                font-size: 1rem;
-                font-weight: 700;
-                letter-spacing: -0.01em;
-                margin-bottom: 7px;
-            }
-
-            .identity-links {
-                display: flex;
-                justify-content: center;
-                gap: 14px;
-                flex-wrap: wrap;
-                font-size: 0.76rem;
+            [hidden] {
+                display: none !important;
             }
 
             a {
-                color: var(--text);
-                text-decoration: none;
-                transition: opacity 0.2s;
+                color: inherit;
             }
 
-            a:hover {
-                opacity: 0.58;
+            :focus-visible {
+                outline: 2px solid var(--gold);
+                outline-offset: 3px;
             }
 
-            .hero {
-                padding: 22px 26px 16px;
-                border-bottom: 1px solid var(--border);
+            .card {
+                max-width: 760px;
+                margin: 0 auto;
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: 5px;
+                box-shadow: 0 8px 30px var(--shadow);
             }
 
-            .hero-label {
-                text-align: center;
-                font-size: 0.6rem;
-                text-transform: uppercase;
-                letter-spacing: 0.14em;
-                color: var(--muted);
-                margin-bottom: 8px;
+            section,
+            header {
+                padding: 26px 32px;
             }
 
-            .project-switcher {
+            section {
+                border-top: 1px solid var(--border);
+            }
+
+            /* Identity */
+            .top {
                 display: flex;
-                justify-content: center;
-                gap: 6px;
-                margin: 0 auto 12px;
-                padding: 4px;
+                justify-content: space-between;
+                gap: 16px;
+            }
+
+            .top-tools {
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+                flex-shrink: 0;
+            }
+
+            .top-tools img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .theme-btn {
+                width: 40px;
+                height: 40px;
+                border: 1px solid var(--border);
+                border-radius: 50%;
+                background: transparent;
+                color: var(--text);
+                cursor: pointer;
+                display: grid;
+                place-items: center;
+            }
+
+            .theme-btn:hover {
+                background: var(--well);
+            }
+
+            h1 {
+                font-size: 1.85rem;
+                line-height: 1.15;
+                letter-spacing: -0.03em;
+            }
+
+            .role {
+                font-size: 1.06rem;
+                font-weight: 700;
+                color: var(--gold);
+                margin-top: 4px;
+            }
+
+            .pitch {
+                font-size: 1.06rem;
+                margin-top: 12px;
+                max-width: 34em;
+            }
+
+            .where {
+                color: var(--muted);
+                font-size: 0.9rem;
+                margin-top: 4px;
+            }
+
+            .links {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 8px 22px;
+                margin-top: 18px;
+            }
+
+            .links a {
+                padding: 8px 0;
+                font-weight: 700;
+                font-size: 0.92rem;
+                text-decoration: underline;
+                text-decoration-color: var(--border);
+                text-underline-offset: 5px;
+            }
+
+            .links a:hover {
+                text-decoration-color: currentColor;
+            }
+
+            .links .resume {
+                padding: 9px 18px;
+                border-radius: 3px;
+                background: var(--tag);
+                color: #0a0907;
+                text-decoration: none;
+            }
+
+            .links .resume:hover {
+                opacity: 0.85;
+            }
+
+            /* Projects */
+            .tabs {
+                display: flex;
                 width: fit-content;
                 max-width: 100%;
-                border: 1px solid var(--border);
-                border-radius: 9px;
-                background: var(--hover);
+                gap: 4px;
+                padding: 4px;
+                margin-bottom: 20px;
+                border-radius: 4px;
+                background: var(--well);
             }
 
-            .project-tab {
-                appearance: none;
+            .tabs button {
                 border: 0;
-                border-radius: 6px;
-                padding: 7px 11px;
+                border-radius: 3px;
+                padding: 9px 16px;
                 background: transparent;
                 color: var(--muted);
                 font: inherit;
-                font-size: 0.7rem;
+                font-size: 0.88rem;
                 font-weight: 700;
                 cursor: pointer;
-                white-space: nowrap;
-                transition:
-                    background 0.18s ease,
-                    color 0.18s ease,
-                    box-shadow 0.18s ease;
             }
 
-            .project-tab:hover {
+            .tabs [aria-selected="false"]:hover {
                 color: var(--text);
             }
 
-            .project-tab.is-active {
-                color: var(--text);
-                background: var(--card);
-                box-shadow: 0 1px 5px var(--shadow);
+            .tabs [aria-selected="true"] {
+                color: var(--tab-text);
+                background: var(--tab);
             }
 
-            .project-tab:focus-visible {
-                outline: 2px solid var(--text);
-                outline-offset: 2px;
-            }
-
-            .hero-title {
-                text-align: center;
+            h2 {
                 font-size: 1.35rem;
-                font-weight: 800;
-                line-height: 1.18;
-                letter-spacing: -0.03em;
-                margin-bottom: 8px;
+                line-height: 1.2;
+                letter-spacing: -0.025em;
             }
 
-            .hero-specs {
-                display: flex;
-                justify-content: center;
-                gap: 16px;
-                flex-wrap: wrap;
-                font-size: 0.74rem;
+            .summary {
+                margin-top: 6px;
                 color: var(--muted);
-                margin-bottom: 16px;
+                max-width: 42em;
             }
 
-            .hero-specs strong {
-                color: var(--text);
+            .stats {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+                margin: 20px 0;
+            }
+
+            .stats div {
+                display: flex;
+                flex-direction: column-reverse;
+                justify-content: flex-end;
+            }
+
+            .stats dd {
+                color: var(--up);
+                font-size: 1.5rem;
                 font-weight: 700;
+                line-height: 1.2;
+                letter-spacing: -0.03em;
             }
 
-            .video-slot {
-                width: 100%;
-                aspect-ratio: 16 / 9;
-                background: var(--hover);
-                border: 1px solid var(--border);
-                border-radius: 8px;
-                overflow: hidden;
+            .stats dt {
+                font-size: 0.84rem;
+                color: var(--muted);
+            }
+
+            .video {
                 position: relative;
-                cursor: pointer;
+                aspect-ratio: 16 / 9;
+                border-radius: 3px;
+                overflow: hidden;
+                background: var(--well);
             }
 
-            .video-slot iframe,
-            .video-slot video {
-                position: absolute;
-                inset: 0;
+            .video video {
                 width: 100%;
                 height: 100%;
-                border: none;
                 object-fit: cover;
-
-                /* crop bottom (hide OS bar) */
+                /* Crops the OS bar at the bottom of the recording. The controls
+                   sit outside the video element, so they are never cropped. */
                 transform: scale(1.06);
                 transform-origin: top;
             }
 
-            .vid-cover {
+            .video video:fullscreen {
+                transform: none;
+                object-fit: contain;
+            }
+
+            .video-error {
                 position: absolute;
                 inset: 0;
+                display: grid;
+                place-items: center;
+                color: var(--muted);
+                font-size: 0.9rem;
+            }
+
+            .controls {
                 display: flex;
                 align-items: center;
-                justify-content: center;
-                gap: 10px;
-                transition: background 0.2s;
+                gap: 14px;
+                margin-top: 8px;
             }
 
-            .vid-cover:hover {
-                background: rgba(0, 0, 0, 0.035);
-            }
-
-            .play-btn {
-                width: 44px;
-                height: 44px;
-                border-radius: 50%;
-                background: var(--card);
-                border: 1px solid var(--border);
-                box-shadow: 0 2px 8px var(--shadow);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 16px;
-                flex-shrink: 0;
-            }
-
-            .vid-cover span {
-                font-size: 0.76rem;
-                color: var(--muted);
-            }
-
-            .proof {
-                padding: 13px 24px;
-                border-bottom: 1px solid var(--border);
-                text-align: center;
-                font-size: 0.76rem;
-                color: var(--muted);
-                line-height: 1.45;
-            }
-
-            .proof strong {
+            .controls button {
+                border: 0;
+                background: transparent;
                 color: var(--text);
-                font-weight: 650;
+                font: inherit;
+                font-size: 0.86rem;
+                font-weight: 700;
+                min-height: 36px;
+                cursor: pointer;
             }
 
-            .contact-strip {
-                padding: 13px 24px 15px;
-                display: flex;
-                justify-content: center;
-                gap: 16px;
-                flex-wrap: wrap;
-                font-size: 0.78rem;
+            .controls button:first-child {
+                width: 3.2em;
+                text-align: left;
             }
 
-            @media (max-height: 720px) {
-                .identity-top {
-                    padding-top: 14px;
-                    padding-bottom: 10px;
-                }
-
-                .hero {
-                    padding: 18px 22px 13px;
-                }
-
-                .hero-title {
-                    font-size: 1.2rem;
-                }
-
-                .proof {
-                    padding: 10px 22px;
-                }
-
-                .contact-strip {
-                    padding: 10px 22px 12px;
-                }
+            .controls input {
+                flex: 1;
+                min-width: 0;
+                height: 24px;
+                accent-color: var(--seek);
             }
 
-            @media (max-width: 520px) {
-                .brand-mark {
-                    width: 30px;
-                    height: 30px;
-                    top: 14px;
-                    right: 14px;
+            h3 {
+                font-size: 0.95rem;
+                margin: 22px 0 10px;
+            }
+
+            .flow {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 22px;
+                list-style: none;
+            }
+
+            .flow li {
+                position: relative;
+                padding: 11px 12px;
+                border-radius: 3px;
+                background: var(--well);
+                font-size: 0.84rem;
+                line-height: 1.4;
+                color: var(--muted);
+            }
+
+            .flow b {
+                display: block;
+                color: var(--text);
+                font-size: 0.9rem;
+            }
+
+            .flow li + li::before {
+                content: "→";
+                position: absolute;
+                left: -18px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: var(--muted);
+            }
+
+            /* Frame time: bar widths are to scale (17 ms = 100%) */
+            .bars {
+                display: grid;
+                grid-template-columns: auto 1fr auto;
+                align-items: center;
+                gap: 9px 14px;
+                font-size: 0.9rem;
+                margin-top: 16px;
+            }
+
+            .bars i {
+                display: block;
+                height: 16px;
+                border-radius: 2px;
+                background: var(--candle-down);
+            }
+
+            .bars i.fast {
+                width: 5.06%;
+                background: var(--candle-up);
+            }
+
+            .bars b {
+                font-variant-numeric: tabular-nums;
+                text-align: right;
+            }
+
+            /* Background */
+            .jobs {
+                display: grid;
+                gap: 14px;
+                margin-top: 14px;
+            }
+
+            .jobs div {
+                display: grid;
+                grid-template-columns: 170px 1fr;
+                gap: 2px 20px;
+            }
+
+            .jobs dt {
+                font-weight: 700;
+            }
+
+            .jobs dd {
+                color: var(--muted);
+            }
+
+            @media (max-width: 600px) {
+                body {
+                    padding: 0;
                 }
 
-                .identity-top {
-                    padding-left: 48px;
-                    padding-right: 48px;
+                .card {
+                    border: 0;
+                    border-radius: 0;
+                    box-shadow: none;
                 }
 
-                .hero-specs {
+                section,
+                header {
+                    padding: 22px 18px;
+                }
+
+                h1 {
+                    font-size: 1.6rem;
+                }
+
+                .top-tools img {
+                    display: none;
+                }
+
+                .stats {
                     gap: 10px;
                 }
 
-                .identity-links,
-                .contact-strip {
-                    gap: 10px;
+                .stats dd {
+                    font-size: 1.15rem;
+                }
+
+                .stats dt {
+                    font-size: 0.8rem;
+                }
+
+                .flow {
+                    grid-template-columns: 1fr;
+                }
+
+                .flow li + li::before {
+                    content: "↓";
+                    left: 50%;
+                    top: -11px;
+                    transform: translate(-50%, -50%);
+                }
+
+                .jobs div {
+                    grid-template-columns: 1fr;
                 }
             }
         </style>
     </head>
 
-    <body data-theme="dark">
-        <div class="toggle-theme" onclick="toggleTheme()">
-            <span id="theme-icon">🌙</span>
-        </div>
-
+    <body>
         <main class="card">
-            <a
-                class="brand-mark"
-                href="https://www.linkedin.com/in/fjgazocar/"
-                aria-label="Francisco Gonzalez LinkedIn"
-            >
-                <img id="brand-icon" src="images/ai_chip_dark.svg" alt="FJ" />
-            </a>
-
-            <section class="identity-top">
-                <h1>Francisco Gonzalez</h1>
-
-                <div class="identity-links">
-                    <a
-                        href="https://www.linkedin.com/in/fjgazocar/"
-                        target="_blank"
-                        >LinkedIn</a
-                    >
-                    <a href="mailto:fjgazocar@gmail.com">Email</a>
-                    <a href="francisco_gonzalez_resume.pdf" target="_blank"
-                        >Resume</a
-                    >
-                    <a href="https://github.com/topcompra" target="_blank"
-                        >GitHub</a
-                    >
-                    <a href="tel:+18574069077">857-406-9077</a>
+            <header>
+                <div class="top">
+                    <div>
+                        <h1>Francisco Gonzalez</h1>
+                        <p class="role">Python &amp; C++ Systems Engineer</p>
+                    </div>
+                    <div class="top-tools">
+                        <img
+                            id="brand-icon"
+                            src="images/ai_chip_dark.svg"
+                            alt=""
+                            onerror="this.hidden = true"
+                            onload="this.hidden = false"
+                        />
+                        <button class="theme-btn" id="theme-btn" type="button">
+                            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                                <circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.6" />
+                                <path d="M9 2a7 7 0 0 1 0 14z" fill="currentColor" />
+                            </svg>
+                        </button>
+                    </div>
                 </div>
-            </section>
+                <p class="pitch">
+                    I build real-time data platforms, and the profilers that
+                    make them fast.
+                </p>
+                <p class="where">
+                    Cleveland, OH. Remote or open to relocation. English and
+                    Spanish.
+                </p>
+                <nav class="links" aria-label="Contact and profiles">
+                    <a class="resume" href="francisco_gonzalez_resume.pdf" target="_blank" rel="noopener">Resume</a>
+                    <a href="mailto:fjgazocar@gmail.com">Email</a>
+                    <a href="https://github.com/topcompra" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://www.linkedin.com/in/fjgazocar/" target="_blank" rel="noopener">LinkedIn</a>
+                </nav>
+            </header>
 
-            <section class="hero">
-                <div class="hero-label">featured projects</div>
-
-                <div class="project-switcher" role="tablist" aria-label="Project videos">
-                    <button
-                        class="project-tab is-active"
-                        type="button"
-                        role="tab"
-                        aria-selected="true"
-                        data-project="market"
-                    >
+            <section aria-label="Projects">
+                <div class="tabs" role="tablist" aria-label="Projects">
+                    <button type="button" role="tab" id="tab-market" aria-controls="market" aria-selected="true">
                         Market Engine
                     </button>
-                    <button
-                        class="project-tab"
-                        type="button"
-                        role="tab"
-                        aria-selected="false"
-                        data-project="luptracer"
-                    >
+                    <button type="button" role="tab" id="tab-luptracer" aria-controls="luptracer" aria-selected="false" tabindex="-1">
                         Luptracer
                     </button>
                 </div>
 
-                <div class="hero-title" id="project-title">
-                    Real-Time Market Data Engine
-                </div>
+                <article id="market" role="tabpanel" aria-labelledby="tab-market">
+                    <h2>Real-Time Market Data Engine</h2>
+                    <p class="summary">
+                        A native C++/Qt6 platform that takes live ticks from
+                        broker stream to screen. Designed and built solo.
+                    </p>
+                    <dl class="stats">
+                        <div><dt>uncapped render loop</dt><dd>550+ FPS</dd></div>
+                        <div><dt>tick-to-pixel, p99</dt><dd>&lt; 1.2 ms</dd></div>
+                        <div><dt>memory-mapped reads</dt><dd>&lt; 200 ns</dd></div>
+                    </dl>
+                    <div class="video">
+                        <video src="chart_presentation.mp4" poster="chart_poster.jpg" muted loop playsinline preload="metadata" aria-label="Market data engine demo"></video>
+                    </div>
+                    <h3>How a tick reaches the screen</h3>
+                    <ol class="flow">
+                        <li><b>Ingest</b>Live WebSocket stream with proactive reconnect</li>
+                        <li><b>Store</b>Memory-mapped binary, zero-copy</li>
+                        <li><b>Stream</b>Encrypted ZeroMQ live feed</li>
+                        <li><b>Render</b>Native charts and analytics</li>
+                    </ol>
+                </article>
 
-                <div class="hero-specs" id="project-specs">
-                    <div><strong>Native</strong> runtime</div>
-                    <div><strong>~170 FPS</strong> peak</div>
-                    <div><strong>ZMQ</strong> streaming</div>
-                </div>
-
-                <div class="video-slot">
-                    <video id="project-video" controls autoplay muted loop playsinline>
-                        <source
-                            id="project-video-source"
-                            src="chart_presentation.mp4"
-                            type="video/mp4"
-                        />
-                    </video>
-                </div>
+                <article id="luptracer" role="tabpanel" aria-labelledby="tab-luptracer" hidden>
+                    <h2>Luptracer Performance Profiler</h2>
+                    <p class="summary">
+                        A distributed profiler for Python. Add a decorator and
+                        see where the time goes, across processes, while the
+                        system runs.
+                    </p>
+                    <dl class="stats">
+                        <div><dt>events per second</dt><dd>55,000+</dd></div>
+                        <div><dt>tracing overhead</dt><dd>Sub-ms</dd></div>
+                        <div><dt>encrypted transport</dt><dd>CurveZMQ</dd></div>
+                    </dl>
+                    <div class="video">
+                        <video src="luptracer_presentation.mp4" poster="luptracer_poster.jpg" muted loop playsinline preload="none" aria-label="Luptracer demo"></video>
+                    </div>
+                    <h3>How a call becomes a flamegraph</h3>
+                    <ol class="flow">
+                        <li><b>Instrument</b>Decorators, no changes to your logic</li>
+                        <li><b>Send</b>Encrypted ZeroMQ transport</li>
+                        <li><b>Collect</b>Events from every process in one place</li>
+                        <li><b>See</b>Live flamegraph and topology views</li>
+                    </ol>
+                </article>
             </section>
 
-            <section class="proof" id="project-proof">
-                <strong>Tick-level ingestion</strong> →
-                <strong>ZMQ live feed</strong> →
-                <strong>real-time rasterized analytics UI</strong>
+            <section>
+                <h2>Built in Python. Measured. Rebuilt in C++.</h2>
+                <p class="summary">
+                    The platform started in Python. I used my own profiler,
+                    Luptracer, to find what was slow and refactored around it.
+                    When Python became the limit, I ported it to C++/Qt6 in
+                    about three months with AI-assisted development, and tuned
+                    it with Tracy.
+                </p>
+                <div class="bars" role="img" aria-label="Median frame time: Python about 17 milliseconds, C++ about 0.86 milliseconds">
+                    <span>Python</span><i></i><b>17 ms</b>
+                    <span>C++</span><i class="fast"></i><b>0.86 ms</b>
+                </div>
+                <p class="where">Median frame time at the port. Lower is better.</p>
             </section>
 
-            <section class="contact-strip">
-                <a href="mailto:fjgazocar@gmail.com">Contact</a>
-                <a href="francisco_gonzalez_resume.pdf" target="_blank"
-                    >View Resume</a
-                >
-                <a href="https://github.com/topcompra" target="_blank"
-                    >GitHub</a
-                >
-                <a href="https://www.linkedin.com/in/fjgazocar/" target="_blank"
-                    >LinkedIn</a
-                >
+            <section>
+                <h2>Background</h2>
+                <dl class="jobs">
+                    <div>
+                        <dt>Cupen Systems</dt>
+                        <dd>
+                            2021 to 2024. Built and deployed client systems in
+                            Django and PostgreSQL, including a hiring pipeline
+                            for an HR department.
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Outlier AI</dt>
+                        <dd>
+                            Contract. Verified and optimized Python code, and
+                            built a performance-constrained PySide6 charting GUI.
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Civil engineering</dt>
+                        <dd>
+                            Degree, 2017, then estimating and structural damage
+                            assessment. It's why I design software around
+                            tolerances and failure modes.
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Tools</dt>
+                        <dd>
+                            Python, C++, Qt6, PySide6, ZeroMQ, mmap, Django,
+                            PostgreSQL, WebGL, Tracy, CMake
+                        </dd>
+                    </div>
+                </dl>
             </section>
         </main>
 
         <script>
-            const projects = {
-                market: {
-                    title: "Real-Time Market Data Engine",
-                    video: "chart_presentation.mp4",
-                    specs: [
-                        ["Native", "runtime"],
-                        ["~170 FPS", "peak"],
-                        ["ZMQ", "streaming"],
-                    ],
-                    proof: [
-                        "Tick-level ingestion",
-                        "ZMQ live feed",
-                        "real-time rasterized analytics UI",
-                    ],
-                },
-                luptracer: {
-                    title: "Luptracer Performance Profiler",
-                    video: "luptracer_presentation.mp4",
-                    specs: [
-                        ["Low-overhead", "tracing"],
-                        ["Frame-level", "timing"],
-                        ["Python", "diagnostics"],
-                    ],
-                    proof: [
-                        "Runtime instrumentation",
-                        "bottleneck visibility",
-                        "targeted latency optimization",
-                    ],
-                },
-            };
+            /* Theme */
+            const root = document.documentElement;
+            const themeBtn = document.getElementById("theme-btn");
+            const brandIcon = document.getElementById("brand-icon");
 
-            const projectTabs = document.querySelectorAll(".project-tab");
-            const projectTitle = document.getElementById("project-title");
-            const projectSpecs = document.getElementById("project-specs");
-            const projectProof = document.getElementById("project-proof");
-            const projectVideo = document.getElementById("project-video");
-            const projectVideoSource = document.getElementById(
-                "project-video-source",
-            );
-
-            function selectProject(projectKey) {
-                const project = projects[projectKey];
-                if (!project) return;
-
-                projectTabs.forEach((tab) => {
-                    const isActive = tab.dataset.project === projectKey;
-                    tab.classList.toggle("is-active", isActive);
-                    tab.setAttribute("aria-selected", String(isActive));
-                });
-
-                projectTitle.textContent = project.title;
-                projectSpecs.innerHTML = project.specs
-                    .map(
-                        ([value, label]) =>
-                            `<div><strong>${value}</strong> ${label}</div>`,
-                    )
-                    .join("");
-                projectProof.innerHTML = project.proof
-                    .map((item) => `<strong>${item}</strong>`)
-                    .join(" → ");
-
-                if (projectVideoSource.getAttribute("src") !== project.video) {
-                    projectVideo.pause();
-                    projectVideoSource.setAttribute("src", project.video);
-                    projectVideo.load();
-                    projectVideo.play().catch(() => {
-                        // Playback can still be started with the native controls.
-                    });
-                }
+            function applyTheme(theme) {
+                root.dataset.theme = theme;
+                brandIcon.src = `images/ai_chip_${theme}.svg`;
+                themeBtn.setAttribute(
+                    "aria-label",
+                    `Switch to ${theme === "light" ? "dark" : "light"} theme`,
+                );
             }
 
-            projectTabs.forEach((tab) => {
-                tab.addEventListener("click", () => {
-                    selectProject(tab.dataset.project);
+            applyTheme(root.dataset.theme);
+            themeBtn.addEventListener("click", () => {
+                const next = root.dataset.theme === "light" ? "dark" : "light";
+                applyTheme(next);
+                try {
+                    localStorage.setItem("theme", next);
+                } catch (e) {}
+            });
+
+            /* Video controls */
+            const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            document.querySelectorAll(".video").forEach((box) => {
+                const video = box.querySelector("video");
+                const bar = document.createElement("div");
+                bar.className = "controls";
+                bar.innerHTML = `
+                    <button type="button">Play</button>
+                    <input type="range" min="0" max="1000" value="0" aria-label="Seek video" />
+                    <button type="button">Full screen</button>`;
+                box.after(bar);
+                const [play, full] = bar.querySelectorAll("button");
+                const seek = bar.querySelector("input");
+
+                play.onclick = () =>
+                    video.paused ? video.play().catch(() => {}) : video.pause();
+                video.onplay = () => (play.textContent = "Pause");
+                video.onpause = () => (play.textContent = "Play");
+                video.ontimeupdate = () => {
+                    if (video.duration)
+                        seek.value = (video.currentTime / video.duration) * 1000;
+                };
+                seek.oninput = () => {
+                    if (video.duration)
+                        video.currentTime = (seek.value / 1000) * video.duration;
+                };
+                full.onclick = () =>
+                    video.requestFullscreen
+                        ? video.requestFullscreen().catch(() => {})
+                        : video.webkitEnterFullscreen?.();
+
+                const fail = () => {
+                    if (box.querySelector(".video-error")) return;
+                    bar.hidden = true;
+                    box.insertAdjacentHTML(
+                        "beforeend",
+                        '<p class="video-error">Demo video unavailable</p>',
+                    );
+                };
+                video.addEventListener("error", fail);
+                if (video.error) fail();
+            });
+
+            /* Project tabs. Link straight to one with #luptracer */
+            const tabs = [...document.querySelectorAll('[role="tab"]')];
+
+            function selectProject(tab) {
+                tabs.forEach((t) => {
+                    const on = t === tab;
+                    const panel = document.getElementById(
+                        t.getAttribute("aria-controls"),
+                    );
+                    const video = panel.querySelector("video");
+                    t.setAttribute("aria-selected", String(on));
+                    t.tabIndex = on ? 0 : -1;
+                    panel.hidden = !on;
+                    if (!on) video.pause();
+                    else if (!calm) video.play().catch(() => {});
+                });
+            }
+
+            tabs.forEach((tab, i) => {
+                tab.addEventListener("click", () => selectProject(tab));
+                tab.addEventListener("keydown", (e) => {
+                    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+                    const step = e.key === "ArrowRight" ? 1 : -1;
+                    const next = tabs[(i + step + tabs.length) % tabs.length];
+                    selectProject(next);
+                    next.focus();
                 });
             });
 
-            const saved = localStorage.getItem("theme") || "dark";
-            document.body.setAttribute("data-theme", saved);
-            updateThemeUI(saved);
-
-            function toggleTheme() {
-                const next =
-                    document.body.getAttribute("data-theme") === "light"
-                        ? "dark"
-                        : "light";
-
-                document.body.setAttribute("data-theme", next);
-                localStorage.setItem("theme", next);
-                updateThemeUI(next);
-            }
-
-            function updateThemeUI(theme) {
-                document.getElementById("theme-icon").textContent =
-                    theme === "light" ? "🌙" : "☀️";
-
-                const brandIcon = document.getElementById("brand-icon");
-                if (brandIcon) {
-                    brandIcon.src =
-                        theme === "light"
-                            ? "images/ai_chip_light.svg"
-                            : "images/ai_chip_dark.svg";
-                }
-            }
+            selectProject(
+                tabs.find((t) => "#" + t.getAttribute("aria-controls") === location.hash) || tabs[0],
+            );
         </script>
     </body>
 </html>
